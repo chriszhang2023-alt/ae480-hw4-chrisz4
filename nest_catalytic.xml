@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nest>
+  <reactions model="gamma_model">
+    <reaction type="gamma_given" formula="O + O -> O2">
+      <gammas>O:0.5</gammas>
+    </reaction>
+    <reaction type="gamma_given" formula="N + N -> N2">
+      <gammas>N:0.5</gammas>
+    </reaction>
+  </reactions>
+</nest>

@@ -1,0 +1,51 @@
+# Case D, 801 pts. Run from this directory with: blast hw5_gsi_wall.yaml
+mode: single_run
+case_id: hw4_D801
+
+general_parameters:
+  fluid_model: mutationpp
+  mutationpp:
+    mixture_filename: air_5.xml
+    thermo_database: RRHO
+    viscosity_algorithm: LDLT
+    thermal_conductivity_algorithm: LDLT
+    activate_tdr: false
+  body_type: axisymmetric
+  fluid_regime: chem_non_eq
+
+outer_edge_conditions:
+  source: table
+  edge_state: equilibrium
+  table:
+    variables_provided: [x, r, p_e, u_e, T_e]
+    data:
+      - [0.0, 0.0, 20000.0, 0.0, 7720.0]  # m, m, Pa, m/s, K
+  stagnation_point_velocity_gradient: 6000.0  # 1/s
+
+wall_boundary_conditions:
+  wall_species_bc: gsi
+  nest_mechanism_file: nest_catalytic.xml
+  wall_temperature_bc: isothermal
+  isothermal_parameters:
+    type: constant
+    Tw_constant: 2000.0  # K
+
+numerical_parameters:
+  general_parameters:
+    num_eta_points: 801
+    eta_max: 7.0
+    max_solver_iterations: 1000
+    under_relaxation: 0.5
+    consecutive_convergence_passes: 20
+  tolerances:
+    station:
+      update: 1.0e-9
+      fixed_point: 1.0e-9
+      equilibrium: 1.0e-9
+      backward_error: 1.0e-10
+      boundary: 1.0e-10
+      wall_balance: 1.0e-10
+
+output_parameters:
+  output_stations: [0.0]
+  hdf5_file: hw4_D801.h5  # Change the filename for each run.
